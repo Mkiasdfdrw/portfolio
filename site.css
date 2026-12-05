@@ -366,18 +366,6 @@ a { transition: none; }
   color: var(--color-muted);
 }
 
-/* ---------- questions ---------- */
-
-.faq { margin: 0; border: var(--rule-bar) solid var(--color-rule); }
-.faq__row { padding: var(--space-xl) var(--space-lg); }
-.faq__row + .faq__row { border-top: var(--rule-hair) solid var(--color-rule); }
-.faq dt { font-weight: 700; font-size: var(--text-lg); }
-.faq dd {
-  margin: var(--space-2xs) 0 0;
-  max-width: 62ch;
-  color: var(--color-muted);
-}
-
 /* ---------- contact ---------- */
 
 .who {
@@ -499,8 +487,6 @@ a { transition: none; }
   .cost__lead { padding: var(--space-lg) var(--space-md); }
   .cost__note { padding: var(--space-md); }
 
-  .faq__row { padding: var(--space-md); }
-
   .who { font-size: var(--text-md); }
   .contact__wa { padding: var(--space-lg) var(--space-md); }
   .contact__row { grid-template-columns: minmax(0, 1fr); }
@@ -532,7 +518,6 @@ html[lang="ar"] .hero__word { letter-spacing: -0.02em; }
 html[lang="ar"] .hero h1 { line-height: 1.25; }
 html[lang="ar"] .lead,
 html[lang="ar"] .cell p,
-html[lang="ar"] .faq dd,
 html[lang="ar"] .cost__note,
 html[lang="ar"] .who,
 html[lang="ar"] .index__note,
@@ -544,7 +529,6 @@ html[lang="ar"] .sec-note,
 html[lang="ar"] .concept,
 html[lang="ar"] .process-note,
 html[lang="ar"] .contact__note,
-html[lang="ar"] .faq dd,
 html[lang="ar"] .contact__label { font-size: var(--text-md); }
 html[lang="ar"] .cost__lead {
   font-weight: 700;
