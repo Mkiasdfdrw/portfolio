@@ -7,7 +7,7 @@
 
 :root {
   --font-arabic: "Noto Kufi Arabic", "Libre Franklin", system-ui, sans-serif;
-  --hero-word: clamp(2.2rem, 9vw, 8rem);
+  --hero-word: clamp(6rem, 24vw, 20rem);
   --hero-head: clamp(3rem, 8.6vw, 6.4rem);
   --band-ar: clamp(1.75rem, 4.4vw, 3.6rem);
   --mail-size: clamp(1.1rem, 6vw, 4rem);
@@ -15,7 +15,7 @@
 
 /* ---------- primitives ---------- */
 
-h1, h2, h3, .hero__word {
+h1, h2, h3 {
   text-transform: uppercase;
   font-weight: var(--display-weight);
 }
@@ -91,8 +91,8 @@ a { transition: none; }
 }
 .nav__word {
   font-weight: 900;
-  text-transform: uppercase;
-  letter-spacing: -0.02em;
+  text-transform: none;
+  letter-spacing: -0.03em;
   font-size: var(--text-md);
   text-decoration: none;
 }
@@ -117,6 +117,8 @@ a { transition: none; }
 .hero__word {
   display: inline-block;
   font-size: var(--hero-word);
+  font-weight: 900;
+  text-transform: none;
   letter-spacing: -0.045em;
   line-height: 0.86;
   text-decoration: none;
@@ -206,6 +208,12 @@ a { transition: none; }
 .index__links a:hover,
 .index__links a:focus-visible { background: var(--color-accent); color: var(--color-accent-ink); }
 
+.concept {
+  margin-top: var(--space-sm);
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
 /* ---------- plates ---------- */
 
 .plates-wrap { padding-block: 0 var(--section-gap-s); }
@@ -215,14 +223,19 @@ a { transition: none; }
   border: var(--rule-bar) solid var(--color-rule);
 }
 .plate {
-  position: relative;
+  display: flex;
+  flex-direction: column;
   margin: 0;
   min-width: 0;
-  overflow: hidden;
-  aspect-ratio: 16 / 10;
-  background: var(--color-paper-2);
+  background: var(--color-paper);
 }
-.plate img {
+.plate__shot {
+  position: relative;
+  aspect-ratio: 1440 / 745;
+  overflow: hidden;
+  background: var(--color-ink);
+}
+.plate__shot img {
   position: absolute;
   inset: 0;
   display: block;
@@ -230,6 +243,21 @@ a { transition: none; }
   height: 100%;
   object-fit: cover;
   object-position: top center;
+}
+.plate__cap {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-sm);
+  padding: var(--space-xs) var(--space-md);
+  border-top: var(--rule-bar) solid var(--color-rule);
+  background: var(--color-paper);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+.plate__num {
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-muted);
 }
 .plate:nth-child(odd) { border-inline-end: var(--rule-bar) solid var(--color-rule); }
 .plate:nth-child(n + 3) { border-top: var(--rule-bar) solid var(--color-rule); }
@@ -248,8 +276,6 @@ a { transition: none; }
   letter-spacing: 0;
   font-size: var(--band-ar);
   line-height: 1.65;
-  max-width: 24ch;
-  margin-inline-start: auto;
 }
 .band__en {
   max-width: 44ch;
